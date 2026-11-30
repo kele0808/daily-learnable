@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "count": 4,
+  "picks": [
+    {
+      "id": 1443985070,
+      "name": "agent-autoloop",
+      "fullName": "KKKKhazix/agent-autoloop",
+      "url": "https://github.com/KKKKhazix/agent-autoloop",
+      "description": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "automation",
+        "claude-code",
+        "cli",
+        "codex",
+        "event-driven"
+      ],
+      "stars": 6842,
+      "createdAt": "2026-11-03T08:02:11Z",
+      "pushedAt": "2026-11-30T01:05:35Z",
+      "owner": "KKKKhazix",
+      "ownerUrl": "https://github.com/KKKKhazix",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/239590580?v=4",
+      "focus": "coding-agent",
+      "reason": "不是再包一层「后台一直跑着的 Claude Code」：内核 `decide` 一轮一进程，回执里的 `ask[]` 落成 `state: \"open\"` 卡片，worker 交完就退出——等你拍板期间不占进程、不烧 token。`answer()` 把卡片改成 `decided`，`enqueue` 时带上原来的 `session`，接回同一条对话。事件链 `hops > 8` 只记不派。这周 delivery 审查闸：`stalled` 是连续两轮 `blocking > 0`，第三轮不再审；`rewound` 是 HEAD 倒回到第二轮 `head` 之前——倒回不算修好，必须整份重审。PR 正文 `## Codex 审查` 的 digest 剥掉「处理：」后的正文再 SHA-256，对不上 GitHub commit status 就 restore。适合看「人走开之后，agent 的请示怎么变成可恢复的状态机」。",
+      "signals": [
+        "coding-agent",
+        "mcp",
+        "agent"
+      ]
+    },
+    {
+      "id": 1463683138,
+      "name": "agy-fast",
+      "fullName": "INK-Q/agy-fast",
+      "url": "https://github.com/INK-Q/agy-fast",
+      "description": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agent",
+        "ai-coding",
+        "antigravity",
+        "antigravity-cli",
+        "antigravity-ide",
+        "antigravity-plugins"
+      ],
+      "stars": 2713,
+      "createdAt": "2026-11-19T04:58:46Z",
+      "pushedAt": "2026-11-29T14:07:05Z",
+      "owner": "INK-Q",
+      "ownerUrl": "https://github.com/INK-Q",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/55076202?v=4",
+      "focus": "mcp",
+      "reason": "不是再把搜索/编辑拆成十几轮 native tool：五个本地 MCP 工具把高频检索和多文件编辑收成一批。`reserveSpill` 先算 footer 占不占得下——footer 超过窗口 35%、或剩下不够 400 字节正文，这一轮就不落盘（fail-open，不写半文件）；`commit()` 才写 `~/.gemini/cache/agy-fast/spills`，目录 `0o700`、防 symlink。`apply_edits` 的行号窗口对不上时，目标串全局唯一且漂移 ≤50 行，就记下 `L12-15->L18` 自己改，不再烧一轮让模型重报行号。workspace snapshot 上限 1500 字，git 关掉 fsmonitor/gpg hook。适合看「工具返回值怎么在 MCP 边界上溢出，而不把 native diff 弄脏」。",
+      "signals": [
+        "mcp",
+        "coding-agent",
+        "agent"
+      ]
+    },
+    {
+      "id": 1416442720,
+      "name": "TokenEconomizer",
+      "fullName": "microsoft/TokenEconomizer",
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "description": "Experience-Driven Black-Box Cost Control for Coding Agents",
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "ai-coding",
+        "ai-coding-assistant",
+        "anthropic",
+        "artificial-intelligence"
+      ],
+      "stars": 8245,
+      "createdAt": "2026-10-13T04:16:50Z",
+      "pushedAt": "2026-11-25T22:46:46Z",
+      "owner": "microsoft",
+      "ownerUrl": "https://github.com/microsoft",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+      "focus": "eval",
+      "reason": "不是再让模型自己「省着点花」：黑盒 hook 接 Claude Code / Codex / Copilot / Pi。`TurnGuard` 把一轮拆成 `st`（nudge 后重置）和 `whole`（从不重置），hook 进程之间用 `to_dict` 续上。卡住判定是两层：免费 `gate_for_judge`（重复失败签名或错误密度）才请付费 judge；judge 看 leakage-safe digest，不能否决 `backstop_mult` 硬顶——LLM 把空转读成「探索」也拦得住。`resolved_proxy` 不看管道 exit code：最后一次 edit 之后的验证失败才算没绿。这周还在修 loopguard 的 `VERIFY_RE` 和定价变体。适合看「不改 agent 源码时，怎么从轨迹里认出空转，并把 judge 当成税而不是每步都问」。",
+      "signals": [
+        "eval",
+        "coding-agent",
+        "agent"
+      ]
+    },
+    {
+      "id": 1448217653,
+      "name": "auto-ontology-mcp",
+      "fullName": "gogoymh/auto-ontology-mcp",
+      "url": "https://github.com/gogoymh/auto-ontology-mcp",
+      "description": "NVIDIA Auto Ontology's semantic layer and a personal knowledge base as an MCP server for Claude, ChatGPT and other MCP clients. No LLM API key needed.",
+      "language": "Python",
+      "topics": [
+        "chatgpt",
+        "claude",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "ontology"
+      ],
+      "stars": 562,
+      "createdAt": "2026-11-06T12:09:07Z",
+      "pushedAt": "2026-11-29T11:28:36Z",
+      "owner": "gogoymh",
+      "ownerUrl": "https://github.com/gogoymh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/42461677?v=4",
+      "focus": "rag",
+      "reason": "不是再把整份 schema 塞进 prompt 让模型编 JOIN：MCP 侧用本体当语义层，SQL 先过 `guard_readonly`（只许单条 SELECT，禁 `INTO` / pragma / 文件类函数），再 `_check_joins`——本体已拒绝的关系直接 error；表之间有已知边但列对不上，报「不是本体连这两张表的方式」，不把代理键碰巧相等当 JOIN。`shared_parents` 认出 `order_lines → products ← product_tags` 这种「只通过父表碰上」的兄弟表，避免一行对所有 tag 笛卡尔积。SQLite 强制 `file:…?mode=ro`，URI 里带 `#` 会把 `mode=ro` 吞进 fragment 的直接拒；connect 时 `SQLITE_LIMIT_LENGTH` 限制值大小，不靠事后 trim。适合看「Text-to-SQL 的权限和 JOIN 校验怎么放在模型外面」。",
+      "signals": [
+        "rag",
+        "mcp",
+        "agent"
+      ]
+    }
+  ],
+  "searched": 210,
+  "considered": 30,
+  "source": "github",
+  "warnings": []
+}
