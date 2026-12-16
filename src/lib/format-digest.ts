@@ -32,9 +32,9 @@ export function monthLabel(date: string, locale: "zh" | "en" = "zh"): string {
 
 export function languageSwitcher(current: "en" | "zh"): string {
   if (current === "en") {
-    return "**English** | [中文](README.zh-CN.md)";
+    return "**English** · [简体中文](README.zh-CN.md)";
   }
-  return "[English](README.md) | **中文**";
+  return "[English](README.md) · **简体中文**";
 }
 
 export function digestToMarkdown(digest: DigestResult): string {
@@ -113,57 +113,62 @@ export function digestIndexMarkdown(
 }
 
 export function rootReadmeMarkdown(days: DigestDaySummary[], locale: "en" | "zh"): string {
-  if (locale === "en") {
-    return [
-      "# Daily Learnable",
-      "",
-      languageSwitcher("en"),
-      "",
-      "Every **Monday**, a Cursor Agent searches GitHub for **Agent / MCP / coding-agent** repos, reviews each candidate, and keeps **3–5** worth studying. Results land in [`digests/`](digests/).",
-      "",
-      "High star count is preferred. The agent still opens the README and recent commits and drops empty or spammy projects.",
-      "",
-      "## Digest",
-      "",
-      "Click a date for that week's write-up.",
-      "",
-      catalogTable(days, "digests/", "en"),
-      "",
-      "## Local preview",
-      "",
-      "```bash",
-      "npm install",
-      "npm run dev",
-      "```",
-      "",
-      "Open http://127.0.0.1:3847. Generate a date with `npm run digest`.",
-      "",
-    ].join("\n");
-  }
+  const en = locale === "en";
+  const recent = [...days].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return [
-    "# 今日可学",
+    en ? "# Daily Learnable" : "# 今日可学",
     "",
-    languageSwitcher("zh"),
+    languageSwitcher(locale),
     "",
-    "每周一由 Cursor Agent 从 GitHub 搜索 **Agent / MCP / 编程 Agent** 相关仓库，先 review 再选出 3–5 个，写进 [`digests/`](digests/)。",
+    en
+      ? "**A weekly reading list for people building AI agents.** Every Monday, a Cursor agent checks GitHub repositories for agent frameworks, coding tools and MCP servers. It reads the README and recent commits, then picks 3–5 projects worth studying."
+      : "**给智能体开发者的每周开源阅读清单。** 每周一，Cursor 智能体会检索 GitHub 上的智能体框架、编程工具和 MCP 服务，阅读 README 和近期提交，选出 3–5 个值得深入研究的项目。",
     "",
-    "优先高 star，并打开仓库看 README 和近期提交，丢掉空壳和灌水。",
+    en ? "## Where to start" : "## 从一个问题开始",
     "",
-    "## 日报",
+    en
+      ? "Each issue includes a short review in Chinese. Pick a question to see which implementation to study and why."
+      : "每期都写明项目解决了什么问题、值得读哪段实现。可以从下面三个问题选一个开始。",
     "",
-    "点日期看当周完整说明。",
+    ...(en
+      ? [
+          "- **Agent memory and recovery** · [How does Kiso resume a session after a crash without repeating a tool call?](digests/2026-12-07.md)",
+          "- **Database sandboxes** · [How does Argon let you review an agent’s writes before merging them?](digests/2026-12-14.md)",
+          "- **Text2SQL** · [Where does SQLGlot resolve column names in a query?](digests/2026-12-01.md)",
+        ]
+      : [
+          "- **智能体记忆与恢复** · [进程崩溃后，Kiso 如何恢复会话并避免重复调用工具？](digests/2026-12-07.md)",
+          "- **数据库沙箱** · [Argon 如何让人在合并前检查智能体对数据的修改？](digests/2026-12-14.md)",
+          "- **Text2SQL** · [SQLGlot 在哪一步解析查询中的列名？](digests/2026-12-01.md)",
+        ]),
     "",
-    catalogTable(days, "digests/", "zh"),
+    en ? "## Recent issues" : "## 近期周报",
     "",
-    "## 本地预览",
+    catalogTable(recent, "digests/", locale),
+    "",
+    en ? "[Browse the full archive →](digests/README.md)" : "[浏览完整归档 →](digests/README.md)",
+    "",
+    en ? "## Run the reader locally" : "## 本地运行阅读器",
+    "",
+    en ? "Use Node.js 22 and npm." : "使用 Node.js 22 和 npm。",
     "",
     "```bash",
-    "npm install",
+    "git clone https://github.com/kele0808/daily-learnable.git",
+    "cd daily-learnable",
+    "npm ci",
     "npm run dev",
     "```",
     "",
-    "打开 http://127.0.0.1:3847 。补生成某一天：`npm run digest`。",
+    en
+      ? "Open [the reader](http://127.0.0.1:3847) to browse by date. The archive is also readable directly on GitHub."
+      : "打开[本地阅读器](http://127.0.0.1:3847)按日期浏览，也可以直接在 GitHub 阅读归档。",
+    "",
+    en
+      ? "To refresh the indexes from existing files, run `npm run digest -- --catalog`. Edit the [README template](src/lib/format-digest.ts) to change this page. The optional `npm run digest` command searches GitHub and writes an automated selection without the weekly review."
+      : "运行 `npm run digest -- --catalog` 可从已有文件重建索引。修改本页请编辑 [README 模板](src/lib/format-digest.ts)。单独运行 `npm run digest` 会搜索 GitHub 并写入自动筛选的结果，不包含每周的审阅步骤。",
+    "",
+    en ? "[MIT license](LICENSE)" : "[MIT 许可](LICENSE)",
     "",
   ].join("\n");
 }

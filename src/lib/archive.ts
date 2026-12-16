@@ -68,12 +68,22 @@ export async function writeDigestArchive(digest: DigestResult): Promise<{
 
 export async function writeCatalogReadmes(): Promise<void> {
   const days = await listArchivedDays();
+  // Some special editions were published as Markdown only.
+  const indexed = new Set(days.map((day) => `${day.date}.md`));
+  const extras = (await readdir(DIGESTS_DIR))
+    .filter((name) => /^\d{4}-\d{2}-\d{2}\.md$/.test(name) && !indexed.has(name))
+    .sort()
+    .reverse()
+    .map((name) => `[${name.slice(0, -3)}](./${name})`);
   await writeFile(
     path.join(DIGESTS_DIR, "README.md"),
     digestIndexMarkdown(days, {
       linkPrefix: "./",
-      title: "日报存档",
-      intro: "每周一由 Cursor Agent 搜索并 review 后写入。点日期看完整说明。",
+      title: "周报归档",
+      intro: [
+        "点击日期查看本期推荐和阅读建议。",
+        ...(extras.length ? [`特别篇 · ${extras.join(" · ")}`] : []),
+      ].join("\n\n"),
     }),
     "utf8",
   );
