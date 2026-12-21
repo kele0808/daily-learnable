@@ -16,9 +16,9 @@ Each issue includes a short review in Chinese. Pick a question to see which impl
 
 | Month | Date | Projects |
 | --- | --- | --- |
+| Dec 2026 | [2026-12-21](digests/2026-12-21.md) | [HyunSeob/droidpod](https://github.com/HyunSeob/droidpod) · [garagon/aguara](https://github.com/garagon/aguara) · [agenticfabriq/mnemiq](https://github.com/agenticfabriq/mnemiq) |
 | Dec 2026 | [2026-12-14](digests/2026-12-14.md) | [argon-lab/argon](https://github.com/argon-lab/argon) · [tenuo-ai/tenuo](https://github.com/tenuo-ai/tenuo) · [SeraphimSerapis/tool-eval-bench](https://github.com/SeraphimSerapis/tool-eval-bench) · [srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest) |
 | Dec 2026 | [2026-12-07](digests/2026-12-07.md) | [vincemakes/kiso](https://github.com/vincemakes/kiso) · [brig-sh/brig](https://github.com/brig-sh/brig) · [pipelab-org/pipelock](https://github.com/pipelab-org/pipelock) · [notinferred/keypaste](https://github.com/notinferred/keypaste) |
-| Nov 2026 | [2026-11-30](digests/2026-11-30.md) | [KKKKhazix/agent-autoloop](https://github.com/KKKKhazix/agent-autoloop) · [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) · [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) · [gogoymh/auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) |
 
 [Browse the full archive →](digests/README.md)
 
